@@ -6,27 +6,161 @@
 
 English | [简体中文](./README_zh.md)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-green.svg)](https://nodejs.org/)
-[![Python](https://img.shields.io/badge/Python-%E2%89%A53.9-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-green.svg?style=flat-square)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-%E2%89%A53.9-blue.svg?style=flat-square)](https://www.python.org/)
+[![GitHub Stars](https://img.shields.io/github/stars/Redemrtion/PFD-skill?style=flat-square)](https://github.com/Redemrtion/PFD-skill/stargazers)
 
-[Showcase](#showcase) · [How It Works](#how-it-works) · [Installation](#installation) · [Usage](#usage) · [FAQ](#faq)
+[Quick Start](#quick-start) · [Showcase](#showcase) · [Symbols](#built-in-equipment-symbols) · [How It Works](#how-it-works) · [FAQ](#faq)
 
+</div>
+
+> [!NOTE]
+> This is a **personal-use** Agent Skill built to speed up everyday engineering drawing work. It is **primarily tailored for cryogenic / low-temperature process flowsheets** (such as LNG, helium/hydrogen/nitrogen liquefaction, and cryogenic refrigeration cycles with multi-stream heat exchangers and turbomachinery), while also supporting common general chemical unit operations and dynamic PID control loops.
+
+<div align="center">
+  <img src="docs/assets/showcase_hero.png" alt="PFD-skill Before and After Overview" width="100%" />
 </div>
 
 ---
 
-## Overview
+## What It Does
 
-> [!NOTE]
-> This is a **personal-use** Agent Skill built to speed up everyday engineering drawing work. It is **primarily tailored for cryogenic / low-temperature process flowsheets** (such as LNG, helium/hydrogen/nitrogen liquefaction, and cryogenic refrigeration cycles featuring multi-stream heat exchangers and turbomachinery), while also supporting common general chemical unit operations and dynamic PID control loops.
+Cleaning up a simulation flowsheet or redrawing a Process Flow Diagram (PFD) for a paper or slide deck is often repetitive: pipes cross unnecessarily, heat exchangers sit at uneven heights, stream labels overlap lines, and static screenshots cannot be edited later in PowerPoint or Visio.
 
-Cleaning up a simulation flowsheet or redrawing a Process Flow Diagram (PFD) for a paper or presentation is often tedious: pipes cross unnecessarily, heat exchangers sit at uneven heights, stream labels overlap lines, and static screenshots cannot be edited later in PowerPoint or Visio.
+**PFD-skill** packages practical layout rules, starter templates, and automation scripts so your AI assistant can handle two workflows reliably:
 
-**PFD-skill** packages layout guidelines, starter templates, and automation scripts to help an AI assistant handle two tasks:
+1. **Organize Aspen HYSYS flowsheets (`.hsc`)**: Works on a safe copy of your `.hsc` simulation file to align equipment, fix multi-stream heat exchanger pass ordering, rename streams by process cycle, reduce pipe bends, verify thermodynamic results remain unchanged (`0.0000` drift), and export native 1:1 vector diagrams.
+2. **Draw editable vector flowsheets (`SVG / PNG / .pptx / .vsdx`)**: Turns text descriptions, rough sketches, or messy legacy diagrams into compact orthogonal flowsheets. After preview confirmation, the same specification exports directly to **PowerPoint (`.pptx`)** and **Visio (`.vsdx`)** as individually editable shapes and text.
 
-1. **Organizing Aspen HYSYS flowsheets (`.hsc`)**: Works on a safe copy of an existing `.hsc` simulation file to align equipment, fix multi-stream heat exchanger pass ordering, rename streams by process cycle, reduce pipe bends, verify thermodynamic results remain unchanged, and export native 1:1 vector diagrams.
-2. **Drawing editable vector flowsheets (SVG / PNG / `.pptx` / `.vsdx`)**: Turns text descriptions, rough sketches, or messy legacy diagrams into compact orthogonal flowsheets. After preview confirmation, the same specification can be exported to **PowerPoint (`.pptx`)** and **Visio (`.vsdx`)** as individually editable vector shapes and text.
+---
+
+## Quick Start
+
+### 1. Install the Skill
+
+Clone this repository directly into your AI assistant's skills folder (`SKILL.md` sits at the repo root):
+
+| AI Assistant | Target Directory (`git clone https://github.com/Redemrtion/PFD-skill.git <target>`) |
+| :--- | :--- |
+| **Antigravity** | `~/.gemini/config/skills/process-flowsheet` (Windows: `"$HOME\.gemini\config\skills\process-flowsheet"`) |
+| **Claude Code** | `~/.claude/skills/process-flowsheet` |
+| **Cursor** | `~/.cursor/skills/process-flowsheet` |
+| **Codex** | `~/.codex/skills/process-flowsheet` |
+
+### 2. Prerequisites
+
+- **Node.js ≥ 18**: Runs SVG/PNG rendering and HYSYS XML layout scripts (zero npm dependencies).
+- **Python ≥ 3.9 + `lxml`** *(needed only for `.pptx` / `.vsdx` export)*:
+  ```bash
+  pip install -r requirements.txt
+  ```
+- **Aspen HYSYS on Windows** *(needed only for organizing `.hsc` files)*.
+
+### 3. Prompt Your AI Assistant
+
+Once installed, just describe what you need in plain language:
+- `"Organize the PFD inside D:\work\he_cycle.hsc without modifying the original file: rename streams by cycle, align the cold boxes, and verify simulation convergence stays unchanged."`
+- `"Draw a flowsheet from the process description below. Show me a PNG preview first, and export editable PPTX and Visio files once I approve."`
+- `"Redraw this messy flowsheet image with clean orthogonal routing, standard icons, and no extra text banners."`
+
+---
+
+## Showcase
+
+### 1. Real Cryogenic Aspen HYSYS `.hsc` — Before vs. After (Native Reorganization)
+
+> **Input**: A converged 4 K cryogenic helium refrigeration `.hsc` simulation whose original PFD had raw stream IDs (`1–37`), misaligned multi-stream cold boxes, crossing return lines, floating property tables, and an orphan stream (`11`). *(Property tables hidden in the Before export to keep specific design numbers private; raw geometry untouched.)*
+>
+> **Example Prompt**
+> "Organize the PFD inside this `.hsc` file without modifying the original file: rename streams into precooling cycle (P) and main cycle (H), hide stray tables and orphan streams, straighten lines between cold boxes, minimize bends, and verify thermodynamic results do not change. Provide both a taller-cold-box option and a native-icon-size option."
+
+| Before: Raw Aspen HYSYS PFD (1:1 Native Export) | After (Option 1): Taller Cold Boxes for Straight Lines |
+| :---: | :---: |
+| ![Before: Raw HYSYS PFD](docs/assets/showcase_hysys_before.png) | ![After Option 1: Taller Cold Boxes](docs/assets/showcase_hysys_resized.png) |
+
+<details>
+<summary><strong>View Option 2: Keep Native HYSYS Icon Sizes (Separated Cold Return Lanes)</strong></summary>
+
+<br />
+
+![After Option 2: Native Icon Sizes](docs/assets/showcase_hysys_native.png)
+
+</details>
+
+- Re-solved inside real Aspen HYSYS and exported via native 1:1 `PFD.ExportSvg` (never manually redrawn to mimic HYSYS).
+- Automated audit checks `MinApproach`, `Duty`, and outlet `T / P / VF` before and after reorganization (`0.0000` drift to 4 decimal places).
+
+---
+
+### 2. Same Cryogenic Cycle — Two Built-in Drawn Styles (Side-by-Side)
+
+> **Input**: The exact same 6-cold-box, 8-compressor, 2-expander 4 K helium refrigeration cycle from Showcase 1, drawn in both built-in visual styles for papers and presentations.
+
+| Style A: Compartmented Cold Boxes + Square Drive + Unboxed Tags | Style B: Grey Wall-to-Wall Cold Boxes + Motor/Generator Badges + Boxed Tags |
+| :---: | :---: |
+| ![4 K Helium Cycle Style A](docs/assets/showcase_he4k_unboxed.png) | ![4 K Helium Cycle Style B](docs/assets/showcase_he4k_boxed.png) |
+
+---
+
+### 3. Messy Legacy Flowsheet → Clean Redraw (Before vs. After)
+
+> **Input**: A rough nitrogen liquefaction draft with crossing pipes, misaligned exchangers, floating coils, raw stream numbers, and oversized text banners (left).
+>
+> **Example Prompt**
+> "Clean up and redraw this nitrogen liquefaction flowsheet: remove redundant title banners and parameter notes, rename streams by cycle, align the heat exchangers, eliminate line crossings, and use compartmented white cold boxes with unboxed stream tags."
+
+| Before: Messy Legacy Draft | After: Cleaned & Redrawn Flowsheet |
+| :---: | :---: |
+| ![Before: Messy Draft](docs/assets/showcase_n2_before.png) | ![After: Cleaned Flowsheet](docs/assets/showcase_n2_after.png) |
+
+- Source JSON: [`examples/n2_liquefier_d40.json`](./examples/n2_liquefier_d40.json)
+
+---
+
+### 4. Text Description → Balanced Layout → Editable `.pptx` & `.vsdx`
+
+> **Example Prompt**
+> "Draw a Single Mixed Refrigerant (SMR) natural gas liquefaction flowsheet: natural gas (NG1) passes through 4-pass MSHE-1 and valve V-1 to produce LNG; mixed refrigerant goes through two compression stages (C-1, C-2), aftercoolers (Co-1, Co-2), and separator S-1 into vapor and liquid passes, expands through V-2 and V-3, mixes in MIX-1, and returns to C-1. Use boxed stream tags and motor badges, then export editable PPTX and Visio files."
+
+| Generated Vector Preview (SVG / PNG) | Exported `.pptx` Opened in Presentation Software |
+| :---: | :---: |
+| ![SMR LNG Vector Preview](docs/assets/showcase_smr_lng.png) | ![Exported Editable PPTX](docs/assets/showcase_pptx_editable.png) |
+
+<details>
+<summary><strong>See Layout Self-Optimization: Eliminating Diagonal Dead Space (-26.3% Canvas Area)</strong></summary>
+
+<br />
+
+The renderer includes an automatic 4-quadrant balance audit that flags diagonal staircase voids (e.g., compression train high on the top-left while the main heat exchanger sits low on the bottom-right) and folds multi-stage trains into compact parallel rows aligned with the heat exchanger:
+
+| Before: Single-Row Compression (Empty Bottom-Left, 986×516) | After: 2-Row Folded Compression (Balanced 4 Quadrants, 864×434) |
+| :---: | :---: |
+| ![Before Layout Balance](docs/assets/showcase_smr_lng_before.png) | ![After Layout Balance](docs/assets/showcase_smr_lng.png) |
+
+</details>
+
+- Exported `.pptx` and `.vsdx` files contain individually editable native shapes, connectors, tags, and matching vector legend icons (not pasted images).
+- Source JSON: [`examples/smr_lng_template.json`](./examples/smr_lng_template.json)
+
+---
+
+### 5. Beyond Cryogenics: Distillation Column & Dynamic PID Control Loops
+
+> **Example Prompt**
+> "Draw a distillation column flowsheet with dynamic PID controls: column T-101, condenser E-101, reflux drum V-101, reflux pump P-101, recycle block RCY-1, reboiler E-102, and pressure (PIC-101), level (LIC-101), and temperature (TIC-101) control loops. Clearly separate solid process lines from dashed gray control signals."
+
+![Distillation Column with Dynamic PID Control](docs/assets/showcase_column_pid.png)
+
+- Source JSON: [`examples/distillation_pid_dynamic.json`](./examples/distillation_pid_dynamic.json)
+
+---
+
+## Built-in Equipment Symbols
+
+All 14 core equipment & control symbols rendered directly by the built-in vector engine (and exported as native shapes to `.pptx` / `.vsdx`) across both visual styles:
+
+![Built-in Equipment Symbol Catalog](docs/assets/showcase_symbol_catalog.png)
 
 ---
 
@@ -49,119 +183,15 @@ flowchart LR
     end
 ```
 
----
-
-## Showcase
-
-### Example 1 | Text Description → Vector PFD & Editable PPTX / Visio
-
-> **Example Prompt**
-> "Draw a Single Mixed Refrigerant (SMR) natural gas liquefaction flowsheet: natural gas (NG1) passes through a 4-pass main heat exchanger MSHE-1 and valve V-1 to produce LNG; mixed refrigerant goes through two compression stages (C-1, C-2), aftercoolers (Co-1, Co-2), and flash separator S-1 into vapor and liquid passes, expands through V-2 and V-3, mixes in MIX-1, and returns to C-1. Use boxed stream tags and electric motor badges, then export editable PPTX and Visio files."
-
-| Rendered Vector Preview (SVG / PNG) | Exported `.pptx` Opened in Presentation Software |
-| :---: | :---: |
-| ![SMR LNG Flowsheet Preview](docs/assets/showcase_smr_lng.png) | ![Exported Editable PPTX Slide](docs/assets/showcase_pptx_editable.png) |
-
-- Folds the two-stage compression train into two compact rows aligned with the main heat exchanger, avoiding large empty voids on the left.
-- Exported `.pptx` and `.vsdx` files contain native vector shapes (not pasted images), so every icon, arrow, tag, and legend symbol can be moved or edited directly.
-- Example source JSON: [`examples/smr_lng_template.json`](./examples/smr_lng_template.json)
-
----
-
-### Example 2 | Cleaning Up & Redrawing a Messy Flowsheet (Before / After)
-
-> **Input**: A rough nitrogen liquefaction diagram with crossing pipes, misaligned equipment, floating coils, raw stream numbers, and oversized title banners (left).
->
-> **Example Prompt**
-> "Clean up and redraw this nitrogen liquefaction flowsheet: remove redundant title banners and parameter notes, rename streams consistently by cycle, align the heat exchangers, eliminate line crossings, and use compartmented white cold boxes with unboxed stream tags."
-
-| Input: Messy Draft | Output: Cleaned & Redrawn Flowsheet |
-| :---: | :---: |
-| ![Input Messy Draft](docs/assets/showcase_n2_before.png) | ![Output Redrawn Flowsheet](docs/assets/showcase_n2_after.png) |
-
-- Removes redundant banners and replaces non-standard icons with clean equipment symbols and minimal dashed subsystem frames.
-- Renames streams cleanly by cycle (`N1–N9` main loop, `F1–F5` feed liquefaction path) with zero line crossings.
-- Example source JSON: [`examples/n2_liquefier_d40.json`](./examples/n2_liquefier_d40.json)
-
----
-
-### Example 3 | Reorganizing a Real Aspen HYSYS `.hsc` Flowsheet (Two Layout Options)
-
-> **Input**: A converged cryogenic helium refrigeration `.hsc` case whose original PFD had raw stream numbers (`1–37`), misaligned multi-stream heat exchangers, crossing return lines, floating property tables, and orphan streams *(original HYSYS UI screenshot omitted to keep model details private)*.
->
-> **Example Prompt**
-> "Organize the PFD inside this `.hsc` file without modifying the original file: rename streams into precooling cycle (P) and main cycle (H), hide stray property tables and orphan streams, straighten lines between heat exchangers, minimize bends, and verify that simulation results do not change. Generate two options: one with taller cold boxes for straight lines, and one keeping original icon sizes."
-
-| Option 1: Taller Cold Boxes (Recommended for Multi-HEX Cases) | Option 2: Native Icon Sizes with Separated Return Lanes |
-| :---: | :---: |
-| ![HYSYS Option 1 Resized Cold Boxes](docs/assets/showcase_hysys_resized.png) | ![HYSYS Option 2 Native Icon Sizes](docs/assets/showcase_hysys_native.png) |
-
-- Both outputs are re-solved inside Aspen HYSYS and exported via native 1:1 `PFD.ExportSvg` (never manually redrawn to mimic HYSYS).
-- Key metrics (`MinApproach`, `Duty`, outlet `T / P / VF`) are automatically checked before and after layout updates to confirm exact agreement to 4 decimal places (`0.0000` drift).
-
----
-
-### Example 4 | Distillation Column & Dynamic PID Control Loops
-
-> **Example Prompt**
-> "Draw a distillation column flowsheet with dynamic PID controls: column T-101, overhead condenser E-101, reflux drum V-101, reflux pump P-101, recycle block RCY-1, reboiler E-102, and pressure (PIC-101), level (LIC-101), and temperature (TIC-101) control loops. Clearly distinguish solid process streams from dashed gray control signals."
-
-![Distillation Column with Dynamic PID Control](docs/assets/showcase_column_pid.png)
-
-- Covers general chemical engineering unit operations and dynamic control diagrams in addition to cryogenic and LNG cycles.
-- Example source JSON: [`examples/distillation_pid_dynamic.json`](./examples/distillation_pid_dynamic.json)
-
----
-
-## Capabilities & Limitations
-
-| Area | Included Features | Output Formats |
-| :--- | :--- | :--- |
-| **Aspen HYSYS PFD Organization** | Topology/nozzle inspection, lossless multi-stream exchanger pass reordering, collision-safe stream renaming, hiding stray tables/orphans, byte-safe XML affine layout updates, before/after convergence audit | Converged `.hsc`, native 1:1 `.svg`, HiDPI `.png` |
-| **Drawn Vector Flowsheets** | 15 common cryogenic/chemical/control unit symbols; two built-in visual styles (boxed tags + motor badges / unboxed tags + compartmented exchangers); automatic audits for cramped tags, clipped legends, and empty quadrant voids | `.svg`, 2× HiDPI `.png` |
-| **Editable Office Export** | Exports the same JSON spec into native vector shapes and connectors where icons, lines, tags, and legend symbols remain individually editable | Native `.pptx` (PowerPoint / WPS), native `.vsdx` (Visio) |
-
 ### Known Limitations
-- **Aspen HYSYS automation requires Windows** with Aspen HYSYS installed locally (uses COM automation).
-- **Custom stream colors in HYSYS require one manual step**: HYSYS COM/XML does not expose per-stream RGB line color properties. If you want color-coded cycles inside HYSYS, open the organized `.hsc` file, select streams by cycle, and use `PFD → Format → Change Stream Color` (~30 seconds, without disturbing layout coordinates).
-- **PNG rasterization requires Chrome or Edge**: The rendering scripts auto-detect Google Chrome or Microsoft Edge (or read `CHROME_PATH`). Pass `--no-png` if you only need `.svg`.
+- **Aspen HYSYS automation requires Windows** with Aspen HYSYS installed locally (via COM).
+- **Custom stream colors in HYSYS require one manual step**: HYSYS COM/XML does not expose per-stream RGB line color properties. To color-code cycles inside HYSYS, open the organized `.hsc`, select streams by cycle, and run `PFD → Format → Change Stream Color` (~30 seconds, layout coordinates stay intact).
+- **PNG preview uses Chrome or Edge**: The scripts auto-detect Chrome/Edge (or `CHROME_PATH`). Pass `--no-png` if you only need `.svg`.
 
----
-
-## Installation
-
-The repository root follows the standard Agent Skill layout (`SKILL.md` at root) and can be cloned directly into your AI assistant's skills directory:
-
-| AI Assistant | Target Directory (`git clone https://github.com/Redemrtion/PFD-skill.git <target>`) |
-| :--- | :--- |
-| **Antigravity** | `~/.gemini/config/skills/process-flowsheet` (Windows: `"$HOME\.gemini\config\skills\process-flowsheet"`) |
-| **Claude Code** | `~/.claude/skills/process-flowsheet` |
-| **Cursor** | `~/.cursor/skills/process-flowsheet` |
-| **Codex** | `~/.codex/skills/process-flowsheet` |
-
-### Prerequisites
-- **Node.js ≥ 18**: Runs SVG/PNG rendering and HYSYS XML layout scripts (zero npm dependencies).
-- **Python ≥ 3.9 + `lxml`** (required only for `.pptx` / `.vsdx` export):
-  ```bash
-  pip install -r requirements.txt
-  ```
-- **Aspen HYSYS on Windows** (required only for organizing `.hsc` files).
-
----
-
-## Usage
-
-### Option A: Prompt Your AI Assistant Directly (Recommended)
-
-Once installed, describe what you need in plain language:
-- `"Organize the PFD inside D:\work\lng.hsc without modifying the original file: rename streams by cycle, align the heat exchangers, and keep convergence unchanged."`
-- `"Draw a flowsheet from the process description below. Show me a PNG preview first, and export editable PPTX and Visio files once I approve."`
-- `"Redraw this messy flowsheet image with clean orthogonal routing, standard icons, and no extra text banners."`
-
-### Option B: Run CLI Scripts Directly
+### Manual CLI Reference
 
 <details>
-<summary><strong>Expand: Drawn Flowsheet & PPTX / Visio Export Commands</strong></summary>
+<summary><strong>Expand: Drawn Flowsheet & PPTX / Visio CLI Commands</strong></summary>
 
 ```bash
 # 1. Print the flowsheet JSON schema
@@ -182,7 +212,7 @@ python scripts/export_pptx_vsdx.py \
 </details>
 
 <details>
-<summary><strong>Expand: Aspen HYSYS (.hsc) Automation Commands & Minimal Config Example</strong></summary>
+<summary><strong>Expand: Aspen HYSYS (.hsc) CLI Commands & Minimal Config Example</strong></summary>
 
 ```powershell
 # 1) Read-only inspection of operations, nozzles, and baseline metrics
@@ -237,13 +267,13 @@ Minimal `prep_config.json` & `layout.json` structure:
 ## FAQ
 
 - **Will it overwrite or break my original `.hsc` file?**  
-  No. The HYSYS script always copies your `.hsc` file to a temporary working copy first, never modifies the source file, and compares key thermodynamic outputs before and after reorganization to verify 4-decimal agreement.
+  No. The HYSYS script always copies your `.hsc` file to a temporary working copy first, never modifies the source file, and compares key thermodynamic metrics before and after reorganization to verify 4-decimal agreement.
 - **Can I use this without Aspen HYSYS installed?**  
   Yes. Vector flowsheet rendering (`SVG / PNG`) and editable `.pptx / .vsdx` export are completely independent of HYSYS and run on Windows, macOS, and Linux.
 - **Are text labels and equipment icons really editable in PowerPoint and Visio?**  
   Yes. `export_pptx_vsdx.py` writes native DrawingML shapes (`.pptx`) and Visio OPC shapes/connectors (`.vsdx`), rather than embedding a raster screenshot.
 - **How do I switch drawing styles or adjust part of a generated diagram?**  
-  Simply ask your assistant in follow-up messages (e.g., *"switch to unboxed stream tags with compartmented cold boxes"* or *"move C-1 and Co-1 into a lower row"*), confirm the updated PNG preview, and then ask it to export `.pptx` / `.vsdx`.
+  Simply tell your assistant in follow-up messages (e.g., *"switch to Style A with unboxed stream tags"* or *"move C-1 and Co-1 into a lower row"*), confirm the updated PNG preview, and then export `.pptx` / `.vsdx`.
 
 ---
 
@@ -266,11 +296,11 @@ PFD-skill/
 │   ├── flowsheet_renderer.mjs            # Flowsheet JSON -> SVG / PNG renderer & layout auditor
 │   └── export_pptx_vsdx.py               # Flowsheet JSON -> editable .pptx & .vsdx exporter
 ├── examples/
-│   ├── smr_lng_template.json             # Example 1: SMR LNG (boxed tags + motor badges)
-│   ├── n2_liquefier_d40.json             # Example 2: Nitrogen liquefaction (unboxed + compartmented HX)
-│   └── distillation_pid_dynamic.json     # Example 3: Distillation column + dynamic PID controls
+│   ├── smr_lng_template.json             # Example: SMR LNG (boxed tags + motor badges)
+│   ├── n2_liquefier_d40.json             # Example: Nitrogen liquefaction (unboxed + compartmented HX)
+│   └── distillation_pid_dynamic.json     # Example: Distillation column + dynamic PID controls
 └── docs/
-    └── assets/                           # Showcase images used in README
+    └── assets/                           # Showcase visuals & symbol sheet
 ```
 
 ---
