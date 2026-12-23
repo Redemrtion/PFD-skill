@@ -1,0 +1,558 @@
+{
+  "width": 920,
+  "height": 478,
+  "theme": "d40",
+  "driveStyle": "d27_block",
+  "tagMode": "plain",
+  "streamWidth": 1.85,
+  "palette": {
+    "hp": "#DC2626",
+    "lp": "#1D4ED8",
+    "feed": "#059669",
+    "prod": "#7C3AED"
+  },
+  "zones": [
+    {
+      "x": 24,
+      "y": 18,
+      "w": 516,
+      "h": 112,
+      "color": "#2563EB",
+      "title": "N2 Cycle Compression",
+      "titlePos": "tl"
+    },
+    {
+      "x": 204,
+      "y": 140,
+      "w": 692,
+      "h": 204,
+      "color": "#DC2626",
+      "title": "Cryogenic Liquefaction Section",
+      "titlePos": "tr"
+    }
+  ],
+  "units": [
+    {
+      "type": "compressor",
+      "id": "C-1",
+      "cx": 142,
+      "cy": 89,
+      "dir": "R",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "cooler",
+      "id": "Co-1",
+      "cx": 256,
+      "cy": 68,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "compressor",
+      "id": "C-2",
+      "cx": 374,
+      "cy": 89,
+      "dir": "R",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "cooler",
+      "id": "Co-2",
+      "cx": 488,
+      "cy": 68,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "coldbox",
+      "id": "HEX-1",
+      "x": 258,
+      "y": 217,
+      "w": 66,
+      "pitch": 30,
+      "labelPos": "top",
+      "passes": [
+        {
+          "y": 232,
+          "colorKey": "hp"
+        },
+        {
+          "y": 262,
+          "colorKey": "lp"
+        },
+        {
+          "y": 292,
+          "colorKey": "feed"
+        }
+      ]
+    },
+    {
+      "type": "coldbox",
+      "id": "HEX-2",
+      "x": 454,
+      "y": 247,
+      "w": 66,
+      "pitch": 30,
+      "labelPos": "top",
+      "passes": [
+        {
+          "y": 262,
+          "colorKey": "lp"
+        },
+        {
+          "y": 292,
+          "colorKey": "feed"
+        }
+      ]
+    },
+    {
+      "type": "expander",
+      "id": "E-1",
+      "cx": 556,
+      "cy": 176,
+      "dir": "R",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "mixer",
+      "id": "MIX-1",
+      "cx": 632,
+      "cy": 262,
+      "dir": "L",
+      "labelPos": "top"
+    },
+    {
+      "type": "valve",
+      "id": "V-1",
+      "cx": 632,
+      "cy": 292,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "separator",
+      "id": "S-1",
+      "cx": 760,
+      "cy": 292,
+      "w": 28,
+      "h": 66,
+      "labelPos": "right"
+    }
+  ],
+  "streams": [
+    {
+      "id": "N1",
+      "colorKey": "lp",
+      "pts": [
+        [
+          258,
+          262
+        ],
+        [
+          50,
+          262
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          134,
+          68
+        ],
+        [
+          134,
+          77.7
+        ]
+      ],
+      "midArrows": [
+        {
+          "x": 50,
+          "y": 170,
+          "dir": "U"
+        }
+      ],
+      "tag": {
+        "x": 64,
+        "y": 174,
+        "text": "N1"
+      }
+    },
+    {
+      "id": "N2",
+      "colorKey": "hp",
+      "pts": [
+        [
+          150,
+          81.6
+        ],
+        [
+          150,
+          68
+        ],
+        [
+          244,
+          68
+        ]
+      ],
+      "tag": {
+        "x": 196,
+        "y": 61,
+        "text": "N2"
+      }
+    },
+    {
+      "id": "N3",
+      "colorKey": "hp",
+      "pts": [
+        [
+          268,
+          68
+        ],
+        [
+          366,
+          68
+        ],
+        [
+          366,
+          77.7
+        ]
+      ],
+      "tag": {
+        "x": 316,
+        "y": 61,
+        "text": "N3"
+      }
+    },
+    {
+      "id": "N4",
+      "colorKey": "hp",
+      "pts": [
+        [
+          382,
+          81.6
+        ],
+        [
+          382,
+          68
+        ],
+        [
+          476,
+          68
+        ]
+      ],
+      "tag": {
+        "x": 428,
+        "y": 61,
+        "text": "N4"
+      }
+    },
+    {
+      "id": "N5",
+      "colorKey": "hp",
+      "pts": [
+        [
+          500,
+          68
+        ],
+        [
+          524,
+          68
+        ],
+        [
+          524,
+          134
+        ],
+        [
+          108,
+          134
+        ],
+        [
+          108,
+          232
+        ],
+        [
+          258,
+          232
+        ]
+      ],
+      "midArrows": [
+        {
+          "x": 108,
+          "y": 184,
+          "dir": "D"
+        }
+      ],
+      "tag": {
+        "x": 122,
+        "y": 188,
+        "text": "N5"
+      }
+    },
+    {
+      "id": "N6",
+      "colorKey": "hp",
+      "pts": [
+        [
+          324,
+          232
+        ],
+        [
+          386,
+          232
+        ],
+        [
+          386,
+          156
+        ],
+        [
+          548,
+          156
+        ],
+        [
+          548,
+          168.6
+        ]
+      ],
+      "tag": {
+        "x": 452,
+        "y": 149,
+        "text": "N6"
+      }
+    },
+    {
+      "id": "N7",
+      "colorKey": "lp",
+      "pts": [
+        [
+          564,
+          164.7
+        ],
+        [
+          564,
+          156
+        ],
+        [
+          666,
+          156
+        ],
+        [
+          666,
+          257
+        ],
+        [
+          641,
+          257
+        ]
+      ],
+      "tag": {
+        "x": 682,
+        "y": 208,
+        "text": "N7"
+      }
+    },
+    {
+      "id": "N8",
+      "colorKey": "lp",
+      "pts": [
+        [
+          623,
+          262
+        ],
+        [
+          520,
+          262
+        ]
+      ],
+      "tag": {
+        "x": 572,
+        "y": 255,
+        "text": "N8"
+      }
+    },
+    {
+      "id": "N9",
+      "colorKey": "lp",
+      "pts": [
+        [
+          454,
+          262
+        ],
+        [
+          324,
+          262
+        ]
+      ],
+      "tag": {
+        "x": 390,
+        "y": 255,
+        "text": "N9"
+      }
+    },
+    {
+      "id": "F1",
+      "colorKey": "feed",
+      "pts": [
+        [
+          76,
+          292
+        ],
+        [
+          258,
+          292
+        ]
+      ],
+      "tag": {
+        "x": 168,
+        "y": 285,
+        "text": "F1 (Feed N2)"
+      }
+    },
+    {
+      "id": "F2",
+      "colorKey": "feed",
+      "pts": [
+        [
+          324,
+          292
+        ],
+        [
+          454,
+          292
+        ]
+      ],
+      "tag": {
+        "x": 390,
+        "y": 305,
+        "text": "F2"
+      }
+    },
+    {
+      "id": "F3",
+      "colorKey": "feed",
+      "pts": [
+        [
+          520,
+          292
+        ],
+        [
+          621,
+          292
+        ]
+      ],
+      "tag": {
+        "x": 572,
+        "y": 305,
+        "text": "F3"
+      }
+    },
+    {
+      "id": "F4",
+      "colorKey": "prod",
+      "pts": [
+        [
+          643,
+          292
+        ],
+        [
+          746,
+          292
+        ]
+      ],
+      "tag": {
+        "x": 696,
+        "y": 305,
+        "text": "F4"
+      }
+    },
+    {
+      "id": "F5",
+      "colorKey": "lp",
+      "pts": [
+        [
+          760,
+          259
+        ],
+        [
+          760,
+          248
+        ],
+        [
+          696,
+          248
+        ],
+        [
+          696,
+          267
+        ],
+        [
+          641,
+          267
+        ]
+      ],
+      "tag": {
+        "x": 728,
+        "y": 242,
+        "text": "F5"
+      }
+    },
+    {
+      "id": "LN2",
+      "colorKey": "prod",
+      "pts": [
+        [
+          760,
+          325
+        ],
+        [
+          760,
+          336
+        ],
+        [
+          858,
+          336
+        ]
+      ],
+      "tag": {
+        "x": 836,
+        "y": 329,
+        "text": "LN2"
+      }
+    }
+  ],
+  "legend": {
+    "x": 24,
+    "y": 356,
+    "w": 872,
+    "h": 100,
+    "cols": 4,
+    "items": [
+      {
+        "icon": "coldbox",
+        "label": "Heat Exchanger"
+      },
+      {
+        "icon": "compressor",
+        "label": "Compressor (C)"
+      },
+      {
+        "icon": "expander",
+        "label": "Expander (E)"
+      },
+      {
+        "icon": "cooler",
+        "label": "Cooler (Co)"
+      },
+      {
+        "icon": "valve",
+        "label": "J-T Valve (V)"
+      },
+      {
+        "icon": "mixer",
+        "label": "Mixer (MIX)"
+      },
+      {
+        "icon": "separator",
+        "label": "Separator (S)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,514 @@
+{
+  "width": 864,
+  "height": 434,
+  "theme": "d26",
+  "driveStyle": "d26_motor",
+  "tagMode": "d26box",
+  "streamWidth": 2,
+  "palette": {
+    "ng": "#1F2937",
+    "hp": "#E03127",
+    "mrl": "#A65E2E",
+    "lp": "#25589E"
+  },
+  "topLegend": [
+    {
+      "colorKey": "ng",
+      "label": "Natural Gas / LNG"
+    },
+    {
+      "colorKey": "hp",
+      "label": "MR Compression & Vapor"
+    },
+    {
+      "colorKey": "mrl",
+      "label": "MR Liquid Branch"
+    },
+    {
+      "colorKey": "lp",
+      "label": "MR Low-P Cold Return"
+    }
+  ],
+  "units": [
+    {
+      "type": "compressor",
+      "id": "C-2",
+      "cx": 166,
+      "cy": 165,
+      "dir": "R",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "cooler",
+      "id": "Co-2",
+      "cx": 286,
+      "cy": 144,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "cooler",
+      "id": "Co-1",
+      "cx": 166,
+      "cy": 226,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "compressor",
+      "id": "C-1",
+      "cx": 286,
+      "cy": 247,
+      "dir": "L",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "separator",
+      "id": "S-1",
+      "cx": 398,
+      "cy": 157,
+      "w": 26,
+      "h": 58,
+      "labelPos": "inside"
+    },
+    {
+      "type": "coldbox",
+      "id": "MSHE-1",
+      "x": 508,
+      "y": 65,
+      "w": 72,
+      "pitch": 46,
+      "labelPos": "top",
+      "passes": [
+        {
+          "y": 88,
+          "colorKey": "ng"
+        },
+        {
+          "y": 134,
+          "colorKey": "hp"
+        },
+        {
+          "y": 180,
+          "colorKey": "mrl"
+        },
+        {
+          "y": 226,
+          "colorKey": "lp"
+        }
+      ]
+    },
+    {
+      "type": "valve",
+      "id": "V-1",
+      "cx": 672,
+      "cy": 88,
+      "labelPos": "top"
+    },
+    {
+      "type": "valve",
+      "id": "V-3",
+      "cx": 672,
+      "cy": 134,
+      "labelPos": "top"
+    },
+    {
+      "type": "valve",
+      "id": "V-2",
+      "cx": 672,
+      "cy": 180,
+      "labelPos": "top"
+    },
+    {
+      "type": "mixer",
+      "id": "MIX-1",
+      "cx": 762,
+      "cy": 226,
+      "dir": "L",
+      "labelPos": "bottom"
+    }
+  ],
+  "streams": [
+    {
+      "id": "NG1",
+      "colorKey": "ng",
+      "pts": [
+        [
+          52,
+          88
+        ],
+        [
+          508,
+          88
+        ]
+      ],
+      "tag": {
+        "x": 226,
+        "y": 88,
+        "text": "NG1"
+      }
+    },
+    {
+      "id": "NG2",
+      "colorKey": "ng",
+      "pts": [
+        [
+          580,
+          88
+        ],
+        [
+          661,
+          88
+        ]
+      ],
+      "tag": {
+        "x": 621,
+        "y": 88,
+        "text": "NG2"
+      }
+    },
+    {
+      "id": "LNG",
+      "colorKey": "ng",
+      "pts": [
+        [
+          683,
+          88
+        ],
+        [
+          838,
+          88
+        ]
+      ],
+      "tag": {
+        "x": 762,
+        "y": 88,
+        "text": "LNG"
+      }
+    },
+    {
+      "id": "MR1",
+      "colorKey": "lp",
+      "pts": [
+        [
+          508,
+          226
+        ],
+        [
+          294,
+          226
+        ],
+        [
+          294,
+          235.7
+        ]
+      ],
+      "tag": {
+        "x": 401,
+        "y": 226,
+        "text": "MR1"
+      }
+    },
+    {
+      "id": "MR2",
+      "colorKey": "hp",
+      "pts": [
+        [
+          278,
+          239.6
+        ],
+        [
+          278,
+          226
+        ],
+        [
+          178,
+          226
+        ]
+      ],
+      "tag": {
+        "x": 226,
+        "y": 226,
+        "text": "MR2"
+      }
+    },
+    {
+      "id": "MR3",
+      "colorKey": "hp",
+      "pts": [
+        [
+          154,
+          226
+        ],
+        [
+          52,
+          226
+        ],
+        [
+          52,
+          144
+        ],
+        [
+          158,
+          144
+        ],
+        [
+          158,
+          153.7
+        ]
+      ],
+      "tag": {
+        "x": 52,
+        "y": 185,
+        "text": "MR3"
+      }
+    },
+    {
+      "id": "MR4",
+      "colorKey": "hp",
+      "pts": [
+        [
+          174,
+          157.6
+        ],
+        [
+          174,
+          144
+        ],
+        [
+          274,
+          144
+        ]
+      ],
+      "tag": {
+        "x": 226,
+        "y": 144,
+        "text": "MR4"
+      }
+    },
+    {
+      "id": "MR5",
+      "colorKey": "hp",
+      "pts": [
+        [
+          298,
+          144
+        ],
+        [
+          385,
+          144
+        ]
+      ],
+      "tag": {
+        "x": 342,
+        "y": 144,
+        "text": "MR5"
+      }
+    },
+    {
+      "id": "MR6",
+      "colorKey": "hp",
+      "pts": [
+        [
+          398,
+          128
+        ],
+        [
+          398,
+          122
+        ],
+        [
+          424,
+          122
+        ],
+        [
+          424,
+          134
+        ],
+        [
+          508,
+          134
+        ]
+      ],
+      "tag": {
+        "x": 466,
+        "y": 134,
+        "text": "MR6"
+      }
+    },
+    {
+      "id": "MR7",
+      "colorKey": "mrl",
+      "pts": [
+        [
+          398,
+          186
+        ],
+        [
+          398,
+          192
+        ],
+        [
+          424,
+          192
+        ],
+        [
+          424,
+          180
+        ],
+        [
+          508,
+          180
+        ]
+      ],
+      "tag": {
+        "x": 466,
+        "y": 180,
+        "text": "MR7"
+      }
+    },
+    {
+      "id": "MR8",
+      "colorKey": "hp",
+      "pts": [
+        [
+          580,
+          134
+        ],
+        [
+          661,
+          134
+        ]
+      ],
+      "tag": {
+        "x": 621,
+        "y": 134,
+        "text": "MR8"
+      }
+    },
+    {
+      "id": "MR9",
+      "colorKey": "mrl",
+      "pts": [
+        [
+          580,
+          180
+        ],
+        [
+          661,
+          180
+        ]
+      ],
+      "tag": {
+        "x": 621,
+        "y": 180,
+        "text": "MR9"
+      }
+    },
+    {
+      "id": "MR10",
+      "colorKey": "lp",
+      "pts": [
+        [
+          683,
+          134
+        ],
+        [
+          824,
+          134
+        ],
+        [
+          824,
+          231
+        ],
+        [
+          771,
+          231
+        ]
+      ],
+      "tag": {
+        "x": 824,
+        "y": 180,
+        "text": "MR10"
+      }
+    },
+    {
+      "id": "MR11",
+      "colorKey": "lp",
+      "pts": [
+        [
+          683,
+          180
+        ],
+        [
+          786,
+          180
+        ],
+        [
+          786,
+          221
+        ],
+        [
+          771,
+          221
+        ]
+      ],
+      "tag": {
+        "x": 735,
+        "y": 180,
+        "text": "MR11"
+      }
+    },
+    {
+      "id": "MR12",
+      "colorKey": "lp",
+      "pts": [
+        [
+          753,
+          226
+        ],
+        [
+          580,
+          226
+        ]
+      ],
+      "tag": {
+        "x": 672,
+        "y": 226,
+        "text": "MR12"
+      }
+    }
+  ],
+  "legend": {
+    "x": 46,
+    "y": 296,
+    "w": 778,
+    "h": 120,
+    "cols": 3,
+    "items": [
+      {
+        "icon": "coldbox",
+        "label": "Multi-Stream HX (MSHE)"
+      },
+      {
+        "icon": "compressor",
+        "label": "Compressor (C)"
+      },
+      {
+        "icon": "cooler",
+        "label": "Cooler (Co)"
+      },
+      {
+        "icon": "separator",
+        "label": "Flash Separator (S)"
+      },
+      {
+        "icon": "valve",
+        "label": "J-T Valve (V)"
+      },
+      {
+        "icon": "mixer",
+        "label": "Mixer (MIX)"
+      }
+    ],
+    "footerNote": "M: Electric Motor Drive  |  MR1–MR12: Mixed Refrigerant Cycle  |  NG1–LNG: Natural Gas Liquefaction"
+  }
+}

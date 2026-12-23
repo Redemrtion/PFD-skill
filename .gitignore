@@ -1,0 +1,22 @@
+# Simulation & proprietary case files
+*.hsc
+*.xml
+*.bkp
+
+# Temporary rendered / generated outputs
+out/
+*_tmp_render.html
+*_render.html
+
+# Python & Node caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

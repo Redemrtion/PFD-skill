@@ -1,0 +1,635 @@
+{
+  "width": 940,
+  "height": 556,
+  "theme": "d40",
+  "driveStyle": "d27_block",
+  "tagMode": "plain",
+  "streamWidth": 1.9,
+  "palette": {
+    "feed": "#1D4ED8",
+    "vap": "#DC2626",
+    "liq": "#059669",
+    "bot": "#7C3AED",
+    "sig": "#64748B",
+    "pid": "#DC2626"
+  },
+  "zones": [
+    {
+      "x": 22,
+      "y": 18,
+      "w": 896,
+      "h": 358,
+      "color": "#2563EB",
+      "title": "Distillation & Dynamic PID Control Loop (H06 / H22 Mode)",
+      "titlePos": "tl"
+    }
+  ],
+  "units": [
+    {
+      "type": "pump",
+      "id": "P-101",
+      "cx": 132,
+      "cy": 230,
+      "dir": "R",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "heater",
+      "id": "E-101",
+      "cx": 248,
+      "cy": 222,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "column",
+      "id": "T-101",
+      "cx": 392,
+      "cy": 222,
+      "w": 34,
+      "h": 152,
+      "trays": 7,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "cooler",
+      "id": "E-102",
+      "cx": 526,
+      "cy": 100,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "separator",
+      "id": "V-101",
+      "cx": 638,
+      "cy": 146,
+      "w": 28,
+      "h": 66,
+      "labelPos": "right"
+    },
+    {
+      "type": "valve",
+      "id": "V-2",
+      "cx": 780,
+      "cy": 84,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "pump",
+      "id": "P-102",
+      "cx": 638,
+      "cy": 236,
+      "dir": "L",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "valve",
+      "id": "V-3",
+      "cx": 530,
+      "cy": 228,
+      "labelPos": "top"
+    },
+    {
+      "type": "recycle",
+      "id": "RCY-1",
+      "cx": 472,
+      "cy": 170,
+      "labelPos": "top"
+    },
+    {
+      "type": "heater",
+      "id": "E-103",
+      "cx": 526,
+      "cy": 334,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "valve",
+      "id": "V-4",
+      "cx": 780,
+      "cy": 334,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "controller",
+      "id": "PIC-101",
+      "cx": 706,
+      "cy": 52,
+      "r": 16
+    },
+    {
+      "type": "controller",
+      "id": "LIC-101",
+      "cx": 718,
+      "cy": 186,
+      "r": 16
+    },
+    {
+      "type": "controller",
+      "id": "TIC-101",
+      "cx": 696,
+      "cy": 294,
+      "r": 16
+    }
+  ],
+  "streams": [
+    {
+      "id": "F1",
+      "colorKey": "feed",
+      "pts": [
+        [
+          44,
+          230
+        ],
+        [
+          121,
+          230
+        ]
+      ],
+      "tag": {
+        "x": 80,
+        "y": 222,
+        "text": "F1"
+      }
+    },
+    {
+      "id": "F2",
+      "colorKey": "feed",
+      "pts": [
+        [
+          144,
+          222
+        ],
+        [
+          236,
+          222
+        ]
+      ],
+      "tag": {
+        "x": 190,
+        "y": 214,
+        "text": "F2"
+      }
+    },
+    {
+      "id": "F3",
+      "colorKey": "feed",
+      "pts": [
+        [
+          260,
+          222
+        ],
+        [
+          375,
+          222
+        ]
+      ],
+      "tag": {
+        "x": 318,
+        "y": 214,
+        "text": "F3"
+      }
+    },
+    {
+      "id": "D1",
+      "colorKey": "vap",
+      "pts": [
+        [
+          392,
+          146
+        ],
+        [
+          392,
+          100
+        ],
+        [
+          514,
+          100
+        ]
+      ],
+      "tag": {
+        "x": 454,
+        "y": 92,
+        "text": "D1"
+      }
+    },
+    {
+      "id": "D2",
+      "colorKey": "vap",
+      "pts": [
+        [
+          538,
+          100
+        ],
+        [
+          600,
+          100
+        ],
+        [
+          600,
+          146
+        ],
+        [
+          624,
+          146
+        ]
+      ],
+      "tag": {
+        "x": 572,
+        "y": 92,
+        "text": "D2"
+      }
+    },
+    {
+      "id": "D3",
+      "colorKey": "vap",
+      "pts": [
+        [
+          638,
+          113
+        ],
+        [
+          638,
+          84
+        ],
+        [
+          769,
+          84
+        ]
+      ],
+      "tag": {
+        "x": 678,
+        "y": 78,
+        "text": "D3"
+      }
+    },
+    {
+      "id": "D4",
+      "colorKey": "vap",
+      "pts": [
+        [
+          791,
+          84
+        ],
+        [
+          890,
+          84
+        ]
+      ],
+      "tag": {
+        "x": 848,
+        "y": 76,
+        "text": "D4 (Overhead)"
+      }
+    },
+    {
+      "id": "R1",
+      "colorKey": "liq",
+      "pts": [
+        [
+          638,
+          179
+        ],
+        [
+          638,
+          225
+        ]
+      ],
+      "tag": {
+        "x": 622,
+        "y": 204,
+        "text": "R1"
+      }
+    },
+    {
+      "id": "R2",
+      "colorKey": "liq",
+      "pts": [
+        [
+          626,
+          228
+        ],
+        [
+          541,
+          228
+        ]
+      ],
+      "tag": {
+        "x": 584,
+        "y": 221,
+        "text": "R2"
+      }
+    },
+    {
+      "id": "R3",
+      "colorKey": "liq",
+      "pts": [
+        [
+          519,
+          228
+        ],
+        [
+          472,
+          228
+        ],
+        [
+          472,
+          183
+        ]
+      ],
+      "tag": {
+        "x": 492,
+        "y": 221,
+        "text": "R3"
+      }
+    },
+    {
+      "id": "R4",
+      "colorKey": "liq",
+      "pts": [
+        [
+          459,
+          170
+        ],
+        [
+          409,
+          170
+        ]
+      ],
+      "tag": {
+        "x": 434,
+        "y": 162,
+        "text": "R4"
+      }
+    },
+    {
+      "id": "B1",
+      "colorKey": "bot",
+      "pts": [
+        [
+          392,
+          298
+        ],
+        [
+          392,
+          334
+        ],
+        [
+          514,
+          334
+        ]
+      ],
+      "tag": {
+        "x": 454,
+        "y": 326,
+        "text": "B1"
+      }
+    },
+    {
+      "id": "B2",
+      "colorKey": "vap",
+      "pts": [
+        [
+          526,
+          322
+        ],
+        [
+          526,
+          286
+        ],
+        [
+          409,
+          286
+        ]
+      ],
+      "tag": {
+        "x": 468,
+        "y": 278,
+        "text": "B2 (Boilup)"
+      }
+    },
+    {
+      "id": "B3",
+      "colorKey": "bot",
+      "pts": [
+        [
+          538,
+          334
+        ],
+        [
+          769,
+          334
+        ]
+      ],
+      "tag": {
+        "x": 640,
+        "y": 326,
+        "text": "B3"
+      }
+    },
+    {
+      "id": "B4",
+      "colorKey": "bot",
+      "pts": [
+        [
+          791,
+          334
+        ],
+        [
+          890,
+          334
+        ]
+      ],
+      "tag": {
+        "x": 848,
+        "y": 326,
+        "text": "B4 (Bottoms)"
+      }
+    },
+    {
+      "id": "sP1",
+      "colorKey": "sig",
+      "dashed": "4,3",
+      "width": 1.25,
+      "arrow": false,
+      "pts": [
+        [
+          662,
+          84
+        ],
+        [
+          662,
+          52
+        ],
+        [
+          690,
+          52
+        ]
+      ]
+    },
+    {
+      "id": "sP2",
+      "colorKey": "sig",
+      "dashed": "4,3",
+      "width": 1.25,
+      "arrow": true,
+      "pts": [
+        [
+          722,
+          52
+        ],
+        [
+          780,
+          52
+        ],
+        [
+          780,
+          76
+        ]
+      ]
+    },
+    {
+      "id": "sL1",
+      "colorKey": "sig",
+      "dashed": "4,3",
+      "width": 1.25,
+      "arrow": false,
+      "pts": [
+        [
+          652,
+          168
+        ],
+        [
+          718,
+          168
+        ],
+        [
+          718,
+          170
+        ]
+      ]
+    },
+    {
+      "id": "sL2",
+      "colorKey": "sig",
+      "dashed": "4,3",
+      "width": 1.25,
+      "arrow": true,
+      "pts": [
+        [
+          718,
+          202
+        ],
+        [
+          718,
+          266
+        ],
+        [
+          530,
+          266
+        ],
+        [
+          530,
+          236
+        ]
+      ]
+    },
+    {
+      "id": "sT1",
+      "colorKey": "sig",
+      "dashed": "4,3",
+      "width": 1.25,
+      "arrow": false,
+      "pts": [
+        [
+          584,
+          334
+        ],
+        [
+          584,
+          294
+        ],
+        [
+          680,
+          294
+        ]
+      ]
+    },
+    {
+      "id": "sT2",
+      "colorKey": "sig",
+      "dashed": "4,3",
+      "width": 1.25,
+      "arrow": true,
+      "pts": [
+        [
+          712,
+          294
+        ],
+        [
+          780,
+          294
+        ],
+        [
+          780,
+          326
+        ]
+      ]
+    }
+  ],
+  "legend": {
+    "x": 22,
+    "y": 388,
+    "w": 896,
+    "h": 148,
+    "cols": 4,
+    "items": [
+      {
+        "icon": "column",
+        "label": "Distillation Column"
+      },
+      {
+        "icon": "separator",
+        "label": "Reflux Drum (V)"
+      },
+      {
+        "icon": "pump",
+        "label": "Pump (P)"
+      },
+      {
+        "icon": "cooler",
+        "label": "Condenser / Heater"
+      },
+      {
+        "icon": "valve",
+        "label": "Control Valve"
+      },
+      {
+        "icon": "recycle",
+        "label": "Recycle Block (RCY)"
+      },
+      {
+        "icon": "controller",
+        "label": "PID Controller (H22)"
+      }
+    ],
+    "streamLines": [
+      {
+        "colorKey": "feed",
+        "label": "Liquid Feed (F)"
+      },
+      {
+        "colorKey": "vap",
+        "label": "Vapor / Overhead (D)"
+      },
+      {
+        "colorKey": "liq",
+        "label": "Reflux Return (R)"
+      },
+      {
+        "colorKey": "sig",
+        "label": "Dynamic Control Signal",
+        "dashed": true
+      }
+    ]
+  }
+}
