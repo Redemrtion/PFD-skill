@@ -18,7 +18,7 @@
 
 Cleaning up a simulation flowsheet or redrawing a Process Flow Diagram (PFD) for a paper or presentation is often tedious: pipes cross unnecessarily, heat exchangers sit at uneven heights, stream labels overlap lines, and static screenshots cannot be edited later in PowerPoint or Visio.
 
-**PFD-skill** packages a set of practical layout rules, templates, and automation scripts as an AI Agent Skill for chemical and cryogenic process workflows. It focuses on two concrete tasks:
+**PFD-skill** is a personal-use Agent Skill (combining layout guidelines, automation scripts, and starter templates) **primarily tailored for cryogenic / low-temperature process flowsheets** (such as LNG, helium/hydrogen/nitrogen liquefaction, and cryogenic refrigeration cycles featuring multi-stream heat exchangers and turbomachinery, while also supporting common general chemical units and PID control loops). It focuses on two concrete tasks:
 
 1. **Organizing Aspen HYSYS flowsheets (`.hsc`)**: Works on a safe copy of an existing `.hsc` simulation file to align equipment, fix multi-stream heat exchanger pass ordering, rename streams by process cycle, reduce pipe bends, verify thermodynamic results remain unchanged, and export native 1:1 vector diagrams.
 2. **Drawing clean vector flowsheets (SVG / PNG / `.pptx` / `.vsdx`)**: Turns text descriptions, rough sketches, or messy legacy diagrams into compact orthogonal flowsheets. After preview confirmation, the same diagram specification can be exported to **PowerPoint (`.pptx`)** and **Visio (`.vsdx`)** as individually editable vector shapes and text.
