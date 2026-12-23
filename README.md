@@ -1,57 +1,111 @@
-# PFD-skill (`process-flowsheet`)
+<div align="center">
 
-> **双轨化工 / 深冷工艺流程图 AI Agent Skill** — 涵盖 **Aspen HYSYS 原生流程图无损重排整理** 与 **出版级矢量 / PowerPoint (`.pptx`) / Visio (`.vsdx`) 流程图自动生成与重构**。
+# PFD-skill
+
+**用于整理 Aspen HYSYS 流程图和绘制可编辑工艺流程图（PFD）的 AI Agent Skill**
+
+简体中文 | [English](./README_en.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-green.svg)](https://nodejs.org/)
+[![Python](https://img.shields.io/badge/Python-%E2%89%A53.9-blue.svg)](https://www.python.org/)
+
+</div>
+
+---
+
+## 简介
+
+画工艺流程图（Process Flow Diagram, PFD）和整理仿真软件里的流程图通常很耗时间：线容易绕弯交叉、设备高矮不齐、流股标签互相遮挡，导出图片后想放进论文或汇报里修改文字和图标也很麻烦。
+
+**PFD-skill** 是一个面向化工与低温/制冷工艺的 Agent Skill（包含绘图规范、自动化脚本和示例模板），帮 AI 助手稳定完成两件事：
+
+1. **整理 Aspen HYSYS 流程图（`.hsc`）**：在安全副本上调整真实 `.hsc` 文件中的设备对齐、多股流换热器流道顺序、流股命名和排线，不改变模拟计算结果，并输出 1:1 比例的原生图与整理后的 `.hsc` 文件。
+2. **绘制手绘风格工艺流程图（SVG / PNG / `.pptx` / `.vsdx`）**：根据你的文字描述、草图或杂乱旧图，绘制布局紧凑、排线横平竖直的矢量流程图；预览确认无误后，可直接导出到 **PowerPoint (`.pptx`)** 和 **Visio (`.vsdx`)** 中继续单独编辑每个设备、箭头和文字。
+
+---
+
+## 效果示例（输入 → 输出）
+
+### 示例 1｜用一段文字描述生成流程图，并导出可编辑 PPT / Visio
+
+> **输入提示词示例**
+> “帮我画一张单混合制冷剂（SMR）天然气液化流程图：天然气（NG1）经四通道主冷箱 MSHE-1 液化并经节流阀 V-1 产出 LNG；混合制冷剂经两级压缩（C-1、C-2）、两级冷却（Co-1、Co-2）和气液分离罐 S-1 分成气液两路进冷箱，经 V-2、V-3 节流后在 MIX-1 混合复热返回 C-1。用带边框的流股号和电机图标，预览没问题后导出 PPTX 和 Visio 文件。”
+
+| 生成的矢量预览图（SVG / PNG） | 导出的 `.pptx` 在演示软件中实际打开的效果 |
+| :---: | :---: |
+| ![SMR LNG 流程图预览](docs/assets/showcase_smr_lng.png) | ![导出的可编辑 PPTX 效果](docs/assets/showcase_pptx_editable.png) |
+
+- 自动将两级压缩机组折成紧凑双排，避免画面左下或右上出现大块空白；
+- 导出的 `.pptx` 和 `.vsdx` 不是整张截图，而是独立矢量图元，可以直接选中拖拽设备、改流股编号或调整配色。
+
+---
+
+### 示例 2｜把杂乱的旧流程图整理重画（前后对比）
+
+> **输入**：一张排线交叉、设备错位、带有大段文字横幅和原始跳号的旧草图（左图）
 >
-> **Dual-Track Chemical & Cryogenic Process Flowsheet Agent Skill** — Native **Aspen HYSYS `.hsc` PFD reorganization** (zero thermodynamic drift) + **Publication-grade SVG / HiDPI PNG / Editable `.pptx` & `.vsdx` generation**.
+> **输入提示词示例**
+> “把这张氮气液化流程图重新整理画干净：去掉多余的标题横幅和参数说明，按循环重新给流股编号，把冷箱对齐、消除线条交叉，改用白底分格冷箱和无框流股号风格。”
+
+| 输入：原始杂乱草图 | 输出：整理重绘后的流程图 |
+| :---: | :---: |
+| ![输入：原始杂乱草图](docs/assets/showcase_n2_before.png) | ![输出：整理重绘后的流程图](docs/assets/showcase_n2_after.png) |
+
+- 删除了大标题、底部长说明和浮空换热曲线，改用标准化工图标与虚线分区框；
+- 流股按主循环（`N1–N9`）与进料液化支路（`F1–F5`）顺序重命名，消除交叉线。
 
 ---
 
-## 核心特性 / Key Features
+### 示例 3｜整理真实的 Aspen HYSYS 流程图（`.hsc` 原生重排）
 
-### 轨道一 · Aspen HYSYS 原生流程图整理（Track 1 — Native HYSYS `.hsc`）
-- **原生整理、绝不仿画**：全程在安全副本中通过真实 Aspen HYSYS COM 接口操作并由 `PFD.ExportSvg` 输出 **1:1 原生矢量图**（杜绝拉伸变形）。
-- **突破 COM 缩放限制的 `GB18030` 字节无损 XML 仿射矩阵法**：以原始字节模式（`latin1`）读写 HYSYS XML `<PFDs><FSO>` 节点，保护中文流道名与物性参数零损坏，支持两套期刊验证范式：
-  - **方案 A（`H09` 修长等比拉高冷箱）**：保持 `|Sx1| = 1.0` 修长不拉胖，全部多股流冷箱统一 `|Sy2| = 2.0`（单通道步距统一为 `40.0`），冷箱间连线 `Δy = 0` 绝对水平直连、零文字压线；
-  - **方案 B（`H18` 原尺寸流股分道）**：保持 `1.0×` 原始设备尺寸，拉宽间距并令冷返流下沉至独立下通道。
-- **热力学零漂移自动审计**：支持多股流冷箱（`LNG1`）无损换道、两阶段防重名流股语义重命名、隐藏孤立杂项/浮表，并在重排前后自动校验 `MinApproach`、`Duty`、关键流股 `T / P / VF` 四位小数全等（`0.0000` 偏差）。
+> **输入**：一个已收敛的低温氦制冷机 `.hsc` 工程文件（原图流股编号为 `1–37` 跳号、多台多股流冷箱高矮错位、部分换热通道交叉、画布中夹杂物性浮表与孤立流股；为保护原始模型数据，此处不展示原工程界面截图）
+>
+> **输入提示词示例**
+> “帮我整理这个 `.hsc` 文件里的流程图（不要改原文件）：按预冷循环 P 和主循环 H 重命名流股，隐藏多余物性表和孤立流股，拉直冷箱之间的连线并减少折弯，同时核对关键换热温差和出口温度不能变化。请提供‘拉高冷箱直连’和‘保持原设备尺寸’两个方案。”
 
-### 轨道二 · 出版级手绘与可编辑导出（Track 2 — Publication-Grade Drawn + PPTX / VSDX）
-- **双期刊美学主题**：
-  - **`d40`（`D40` + `D27` 方块驱动）**：白底分格封头板翅冷箱、鲜明红/绿/蓝渐变、极简虚线分区框、无框粗体 Times New Roman 流股标签；
-  - **`d26`（`D26/D27` + `(M)/(G)` 电机/制动徽章）**：顶部按字宽自适应循环图例条、浅灰底 60° 穿墙锯齿冷箱、骑线白底彩框流股标签。
-- **15 类化工/深冷/控制标准矢量图元**：多股流冷箱、径向顶口下沉对齐压缩机/膨胀机、冷却器/加热器/冷负荷、节流阀、三通/混合器、气液分离罐、精馏塔、离心泵、反应器、循环逻辑块（`RCY`）、`H22` 风格红色动态 PID 控制器（`TIC/PIC/LIC/FIC`）。
-- **自动化工程质量审计**：
-  - 盒装标签最小净跨距校验（$L_{\text{net}} \ge 58\text{ px}$）；
-  - 四象限布局均衡与斜对角阶梯空洞自动检测；
-  - 图例最小高度自扩容与画布底边防截断告警。
-- **一键导出 100% 原生可编辑 `.pptx` & `.vsdx`**：纯 Python（仅依赖 `lxml` + 标准库 `zipfile`）输出原生 DrawingML 与 Visio OPC 矢量图元，所有设备、箭头、彩框、文字与图例小图标均可单独选中、拖拽与改字。
+| 方案一：纵向拉高多股流冷箱（推荐用于多冷箱流程） | 方案二：保持设备原尺寸，冷返流下移分道 |
+| :---: | :---: |
+| ![HYSYS 方案一：拉高冷箱直连](docs/assets/showcase_hysys_resized.png) | ![HYSYS 方案二：保持原尺寸分道](docs/assets/showcase_hysys_native.png) |
+
+- 两种方案均在真实 Aspen HYSYS 中重新求解并导出 1:1 比例原生图，不靠手绘仿冒；
+- 自动对比整理前后的冷箱最小温差（`MinApproach`）、热负荷（`Duty`）及关键流股温度/压力/气相分率，确认四位小数完全一致（误差 `0.0000`）。
 
 ---
 
-## 效果展示 / Visual Showcase
+### 示例 4｜常规化工精馏塔与动态 PID 控制回路
 
-### 1. 轨道一 · Aspen HYSYS 原生 1:1 整理效果（方案 A：`H09` 修长冷箱 + 最小折弯）
-![Native Aspen HYSYS Scheme A](docs/assets/showcase_hysys_schemeA.png)
+> **输入提示词示例**
+> “画一张精馏塔动态控制流程图，包含精馏塔 T-101、塔顶冷凝器 E-101、回流罐 V-101、回流泵 P-101、循环逻辑块 RCY-1、塔底再沸器 E-102，以及塔压 PIC-101、液位 LIC-101、塔底温度 TIC-101 三套 PID 控制回路，区分主工艺实线和灰色虚线控制信号。”
 
-### 2. 轨道二 · 纯文字生成 SMR LNG 液化流程（`D26/D27` 盒装标签 + `(M)` 电机 + 双排折叠均衡布局）
-![SMR LNG D26/D27 Flowsheet](docs/assets/showcase_smr_lng_d26.png)
+![精馏塔动态 PID 控制流程图](docs/assets/showcase_column_pid.png)
 
-### 3. 轨道二 · 杂乱旧图整理重制：`D40` 分格封头冷箱 + `D27` 方块驱动（氮气液化循环）
-![N2 Liquefier D40 Flowsheet](docs/assets/showcase_n2_liquefier_d40.png)
-
-### 4. 轨道二 · 导出的原生可编辑 `.pptx` 在真实演示软件中的渲染效果
-![Editable PPTX Rendered](docs/assets/showcase_pptx_editable.png)
-
-### 5. 跨领域通用能力 · 非深冷精馏塔 `T-101` + `RCY-1` + `H22` 动态 PID 控制回路
-![Distillation Column + H22 Dynamic PID](docs/assets/showcase_column_pid_h22.png)
+- 不仅适用于 LNG / 深冷液化，也支持精馏塔、泵、反应器、循环块与动态 PID 控制回路的层次化表达。
 
 ---
 
-## 安装指南 / Installation
+## 主要功能与适用范围
 
-本仓库根目录即为标准 Agent Skill 结构（包含 `SKILL.md`、`references/`、`scripts/`、`examples/`），可直接克隆至技能目录立即生效：
+| 场景 | 支持内容 | 输出格式 |
+| :--- | :--- | :--- |
+| **Aspen HYSYS 流程图整理** | 读取拓扑与喷嘴、多股流换热器无损换道、流股批量语义重命名、隐藏杂表与孤立项、XML 仿射矩阵精确定位与冷箱等比拉高、热力学结果前后核对 | 收敛的 `.hsc`、1:1 原生 `.svg`、高清 `.png` |
+| **手绘风格流程图绘制** | 15 类常见化工/低温/控制单元图标；两种预设排版风格（带框流股号 + 电机徽章 / 无框流股号 + 分格冷箱）；自动检测标签拥挤、画布溢出和大幅空洞 | `.svg`、2× 高清 `.png` |
+| **办公软件可编辑导出** | 将同一份流程图配置转为独立矢量图形与连接线，所有设备、箭头、标签与图例小图标均可单独编辑 | 原生 `.pptx`（PowerPoint / WPS）、原生 `.vsdx`（Visio） |
 
-### Antigravity（全局 Skill 目录）
+### 已知限制与说明
+- **HYSYS 自动整理仅支持 Windows**，且需要本机已安装 Aspen HYSYS（通过 COM 接口调用）。
+- **HYSYS 流股染色需手动一步完成**：Aspen HYSYS 的 COM 和 XML 接口未开放单条流股自定义颜色。如需按循环区分线条颜色，可在整理好的 `.hsc` 中按循环框选流股，点击 `PFD → Format → Change Stream Color`（约半分钟，不改变任何已对齐的坐标）。
+- **高清 PNG 预览依赖浏览器**：渲染脚本会自动查找系统中的 Google Chrome 或 Microsoft Edge（也可通过环境变量 `CHROME_PATH` 指定）。若仅需矢量 `.svg`，运行时加 `--no-png` 即可。
+
+---
+
+## 安装方法
+
+本仓库根目录即为标准 Agent Skill 结构，直接克隆到 AI 编程助手的 Skills 目录即可生效。
+
+### 1. 安装 Skill
+
+**Antigravity（全局目录）：**
 ```bash
 # Windows (PowerShell)
 git clone https://github.com/Redemrtion/PFD-skill.git "$HOME\.gemini\config\skills\process-flowsheet"
@@ -60,63 +114,65 @@ git clone https://github.com/Redemrtion/PFD-skill.git "$HOME\.gemini\config\skil
 git clone https://github.com/Redemrtion/PFD-skill.git ~/.gemini/config/skills/process-flowsheet
 ```
 
-### 其他支持 `SKILL.md` 的 AI 编码助手（Claude Code / Cursor 等）
-将本仓库克隆至对应工具的 `skills/process-flowsheet` 目录即可自动加载 `SKILL.md`。
+**其他支持 `SKILL.md` 的 AI 助手（Claude Code / Cursor 等）：**  
+将本仓库克隆到对应工具的 `skills/process-flowsheet` 目录下即可自动识别。
 
-### 运行环境依赖 / Prerequisites
-- **Node.js ≥ 18**：运行 `scripts/flowsheet_renderer.mjs` 与 `scripts/hysys_xml_layout.mjs`（零 npm 外部依赖）。
-- **Google Chrome 或 Microsoft Edge**（可选，用于 2× HiDPI PNG 渲染）：脚本会自动探测系统中的 Chrome/Edge，也可通过环境变量 `CHROME_PATH` 指定；若仅需 SVG 可传 `--no-png`。
-- **Python ≥ 3.9 + `lxml`**（用于 `.pptx` / `.vsdx` 导出）：
+### 2. 环境依赖
+
+- **Node.js ≥ 18**：用于渲染 SVG / PNG 与处理 HYSYS XML 布局（无额外 npm 依赖）。
+- **Python ≥ 3.9 + `lxml`**（仅导出 `.pptx` / `.vsdx` 时需要）：
   ```bash
   pip install -r requirements.txt
   ```
-- **Aspen HYSYS（Windows COM）**（仅轨道一需要）：运行 `scripts/hysys_pfd_tool.ps1`。
+- **Aspen HYSYS（Windows）**（仅整理 `.hsc` 文件时需要）。
 
 ---
 
-## 快速上手 / Quick Start
+## 使用方式
 
-### 1. 使用内置示例一键渲染出版级 SVG + 2× HiDPI PNG
+### 方式一：直接在对话中让 AI 助手调用（推荐）
+
+安装 Skill 后，直接用自然语言提需求即可，例如：
+- `帮我把 D:\work\lng.hsc 里的流程图整理一下，按循环重命名流股、拉直冷箱连线，不要改动原文件。`
+- `根据下面这段工艺说明画一张流程图，先出预览图给我看，确认没问题再导出 PPT 和 Visio。`
+- `把我上传的这张旧流程图重新画一遍，去掉冗余文字，排线理顺，风格简洁一点。`
+
+### 方式二：直接运行命令行脚本
+
 ```bash
-# 查看完整 JSON Schema
+# 1. 查看手绘流程图 JSON 格式说明
 node scripts/flowsheet_renderer.mjs --schema
 
-# 示例 1：SMR LNG（D26/D27 盒装标签 + 电机徽章 + 双排折叠压缩）
+# 2. 运行内置示例，生成 SVG 和 2x 高清 PNG
 node scripts/flowsheet_renderer.mjs --input examples/smr_lng_template.json --out ./out/smr_lng
-
-# 示例 2：氮气液化循环（D40 分格冷箱 + D27 方块驱动）
 node scripts/flowsheet_renderer.mjs --input examples/n2_liquefier_d40.json --out ./out/n2_liquefier
-
-# 示例 3：精馏塔 + H22 动态 PID 控制回路
 node scripts/flowsheet_renderer.mjs --input examples/distillation_pid_dynamic.json --out ./out/column_pid
-```
 
-### 2. 一键导出原生可编辑 `.pptx` 与 `.vsdx`
-```bash
+# 3. 导出为可编辑的 PowerPoint (.pptx) 和 Visio (.vsdx)
 python scripts/export_pptx_vsdx.py \
   --input examples/smr_lng_template.json \
   --pptx ./out/smr_lng.pptx \
   --vsdx ./out/smr_lng.vsdx
 ```
 
-### 3. 整理真实 Aspen HYSYS `.hsc` 文件（Windows PowerShell）
+整理 Aspen HYSYS `.hsc` 文件的标准步骤（Windows PowerShell）：
 ```powershell
-# 1) 只读安全巡检设备、喷嘴与基准参数
+# 1) 只读巡检设备、喷嘴与基准参数
 powershell -ExecutionPolicy Bypass -File scripts/hysys_pfd_tool.ps1 `
   -Action inspect -InputCase ".\case.hsc" -OutputJson ".\inspect.json"
 
-# 2) 安全副本预处理（冷箱换道 / 流股重命名 / 隐藏杂项）并保存 GB18030 XML
+# 2) 在安全副本上预处理（换道 / 重命名 / 隐藏杂项）并导出 XML
 powershell -ExecutionPolicy Bypass -File scripts/hysys_pfd_tool.ps1 `
   -Action prep -InputCase ".\case.hsc" -ConfigJson ".\prep_config.json" `
   -OutputXml ".\base.xml" -VerifyJson ".\verify.json"
 
-# 3) 字节无损写入 <FSO> 仿射布局（方案 A 修长冷箱 / 方案 B 原尺寸分道）
+# 3) 字节无损写入新坐标与冷箱缩放矩阵
 node scripts/hysys_xml_layout.mjs apply `
-  --base ".\base.xml" --layout ".\layout_schemeA.json" --out ".\schemeA.xml"
+  --base ".\base.xml" --layout ".\layout.json" --out ".\laid_out.xml"
 
-# 4) 在 HYSYS 中重开重算、校验四位小数零漂移、保存 .hsc 并导出 1:1 SVG & PNG
+# 4) 在 HYSYS 中重新求解、核对数据、保存 .hsc 并导出 1:1 SVG 与 PNG
 powershell -ExecutionPolicy Bypass -File scripts/hysys_pfd_tool.ps1 `
-  -Action publish -InputXml ".\schemeA.xml" -ConfigJson ".\prep_config.json" `
+  -Action publish -InputXml ".\laid_out.xml" -ConfigJson ".\prep_config.json" `
   -OutputHsc ".\case_clean.hsc" -OutputSvg ".\case_clean.svg" -VerifyJson ".\verify.json"
 node scripts/hysys_xml_layout.mjs render `
   --svg ".\case_clean.svg" --png ".\case_clean.png" --width 1400
@@ -124,33 +180,34 @@ node scripts/hysys_xml_layout.mjs render `
 
 ---
 
-## 目录结构 / Repository Layout
+## 目录结构
 
 ```text
 PFD-skill/
-├── SKILL.md                              # Agent Skill 主入口（触发条件、工作流与视觉门禁）
-├── README.md                             # 项目说明与效果展示
+├── SKILL.md                              # Agent Skill 主说明（触发条件、工作流与自检清单）
+├── README.md                             # 中文说明文档
+├── README_en.md                          # English README
 ├── LICENSE                               # MIT 开源协议
-├── requirements.txt                      # Python 导出依赖（lxml）
+├── requirements.txt                      # Python 依赖（lxml）
 ├── references/
-│   ├── spec_v1.0.md                      # 工艺流程图双轨工程规范 v1.0 完整正文
-│   ├── icon_and_color_catalog.md         # 期刊标杆库、HYSYS <FSO> 仿射矩阵与色板速查
-│   └── test_scenarios.md                 # 5 大高频指令回归测试矩阵
+│   ├── spec_v1.0.md                      # 详细排版、图标与排线工程规范
+│   ├── icon_and_color_catalog.md         # 图标样式、配色表与 HYSYS 坐标矩阵速查
+│   └── test_scenarios.md                 # 回归测试场景清单
 ├── scripts/
-│   ├── hysys_pfd_tool.ps1                # Aspen HYSYS COM 自动化工具（inspect / prep / publish）
-│   ├── hysys_xml_layout.mjs              # GB18030 无损 XML 仿射写入与 1:1 PNG 渲染器
-│   ├── flowsheet_renderer.mjs            # 出版级 JSON -> SVG/PNG 渲染与质量审计引擎
-│   └── export_pptx_vsdx.py               # 纯 Python DrawingML .pptx & Visio .vsdx 导出器
+│   ├── hysys_pfd_tool.ps1                # Aspen HYSYS COM 整理脚本（inspect / prep / publish）
+│   ├── hysys_xml_layout.mjs              # HYSYS XML 无损布局写入与 1:1 PNG 渲染工具
+│   ├── flowsheet_renderer.mjs            # 流程图 JSON -> SVG / PNG 渲染与布局检查工具
+│   └── export_pptx_vsdx.py               # 流程图 JSON -> 可编辑 .pptx / .vsdx 导出工具
 ├── examples/
-│   ├── smr_lng_template.json             # 示例 1：SMR LNG（D26/D27 双排均衡版）
-│   ├── n2_liquefier_d40.json             # 示例 2：氮气液化循环（D40）
-│   └── distillation_pid_dynamic.json     # 示例 3：精馏塔 + H22 动态 PID 控制
+│   ├── smr_lng_template.json             # 示例 1：SMR 天然气液化（带框流股号 + 电机图标）
+│   ├── n2_liquefier_d40.json             # 示例 2：氮气液化循环（无框流股号 + 分格冷箱）
+│   └── distillation_pid_dynamic.json     # 示例 3：精馏塔 + 动态 PID 控制回路
 └── docs/
-    └── assets/                           # README 效果展示高清图
+    └── assets/                           # README 示例展示图
 ```
 
 ---
 
-## 开源协议 / License
+## 开源协议
 
-本项目采用 [MIT License](LICENSE) 开源协议。
+本项目基于 [MIT License](./LICENSE) 开源。
