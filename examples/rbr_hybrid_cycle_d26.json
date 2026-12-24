@@ -1,0 +1,585 @@
+{
+  "width": 636,
+  "height": 298,
+  "theme": "d26",
+  "driveStyle": "d26_motor",
+  "tagMode": "d26box",
+  "streamWidth": 2.0,
+  "palette": {
+    "hp": "#E03127",
+    "mp": "#D97706",
+    "lp": "#25589E"
+  },
+  "units": [
+    {
+      "type": "cooler",
+      "id": "AC",
+      "cx": 66,
+      "cy": 86,
+      "labelPos": "bottom"
+    },
+    {
+      "type": "compressor",
+      "id": "C",
+      "cx": 138,
+      "cy": 110,
+      "dir": "L",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "expander",
+      "id": "EW",
+      "cx": 280,
+      "cy": 110,
+      "dir": "R",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "coldbox",
+      "id": "HX1",
+      "x": 56,
+      "y": 173,
+      "w": 46,
+      "pitch": 38,
+      "labelPos": "top",
+      "passes": [
+        {
+          "y": 192,
+          "colorKey": "lp"
+        },
+        {
+          "y": 230,
+          "colorKey": "hp"
+        }
+      ]
+    },
+    {
+      "type": "tee",
+      "id": "TEE",
+      "cx": 159,
+      "cy": 230,
+      "dir": "L",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "coldbox",
+      "id": "HX2",
+      "x": 236,
+      "y": 173,
+      "w": 48,
+      "pitch": 38,
+      "labelPos": "top",
+      "passes": [
+        {
+          "y": 192,
+          "colorKey": "lp"
+        },
+        {
+          "y": 230,
+          "colorKey": "hp"
+        }
+      ]
+    },
+    {
+      "type": "mixer",
+      "id": "",
+      "cx": 344,
+      "cy": 192,
+      "dir": "L"
+    },
+    {
+      "type": "expander",
+      "id": "E1",
+      "cx": 352,
+      "cy": 254,
+      "dir": "R",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "coldbox",
+      "id": "HX3",
+      "x": 414,
+      "y": 173,
+      "w": 48,
+      "pitch": 38,
+      "labelPos": "top",
+      "passes": [
+        {
+          "y": 192,
+          "colorKey": "lp"
+        },
+        {
+          "y": 230,
+          "colorKey": "mp"
+        }
+      ]
+    },
+    {
+      "type": "expander",
+      "id": "EC",
+      "cx": 528,
+      "cy": 254,
+      "dir": "R",
+      "labelPos": "bottom"
+    },
+    {
+      "type": "load",
+      "id": "LOAD",
+      "cx": 598,
+      "cy": 230,
+      "labelPos": "bottom"
+    }
+  ],
+  "streams": [
+    {
+      "id": "3",
+      "colorKey": "hp",
+      "pts": [
+        [
+          54,
+          86
+        ],
+        [
+          20,
+          86
+        ],
+        [
+          20,
+          230
+        ],
+        [
+          56,
+          230
+        ]
+      ],
+      "breaks": [
+        {
+          "x": 42,
+          "y": 86,
+          "axis": "h",
+          "gap": 10
+        }
+      ],
+      "midArrows": [
+        {
+          "x": 20,
+          "y": 210,
+          "dir": "D"
+        }
+      ],
+      "tag": {
+        "x": 20,
+        "y": 148,
+        "text": "3",
+        "size": 11.5
+      }
+    },
+    {
+      "id": "4a",
+      "colorKey": "hp",
+      "pts": [
+        [
+          168,
+          223
+        ],
+        [
+          186,
+          223
+        ],
+        [
+          186,
+          86
+        ],
+        [
+          272,
+          86
+        ],
+        [
+          272,
+          102.6
+        ]
+      ],
+      "breaks": [
+        {
+          "x": 186,
+          "y": 192,
+          "axis": "v",
+          "gap": 10
+        }
+      ],
+      "midArrows": [
+        {
+          "x": 186,
+          "y": 146,
+          "dir": "U"
+        }
+      ],
+      "tag": {
+        "x": 230,
+        "y": 86,
+        "text": "4a",
+        "size": 11.0
+      }
+    },
+    {
+      "id": "1",
+      "colorKey": "lp",
+      "pts": [
+        [
+          56,
+          192
+        ],
+        [
+          42,
+          192
+        ],
+        [
+          42,
+          58
+        ],
+        [
+          146,
+          58
+        ],
+        [
+          146,
+          98.7
+        ]
+      ],
+      "midArrows": [
+        {
+          "x": 42,
+          "y": 144,
+          "dir": "U"
+        }
+      ],
+      "tag": {
+        "x": 96,
+        "y": 58,
+        "text": "1",
+        "size": 11.5
+      }
+    },
+    {
+      "id": "2",
+      "colorKey": "hp",
+      "pts": [
+        [
+          130,
+          102.6
+        ],
+        [
+          130,
+          86
+        ],
+        [
+          78,
+          86
+        ]
+      ],
+      "tag": {
+        "x": 104,
+        "y": 86,
+        "text": "2",
+        "size": 11.5
+      }
+    },
+    {
+      "id": "4",
+      "colorKey": "hp",
+      "pts": [
+        [
+          102,
+          230
+        ],
+        [
+          150,
+          230
+        ]
+      ],
+      "tag": {
+        "x": 126,
+        "y": 230,
+        "text": "4",
+        "size": 11.0
+      }
+    },
+    {
+      "id": "4b",
+      "colorKey": "hp",
+      "pts": [
+        [
+          168,
+          230
+        ],
+        [
+          236,
+          230
+        ]
+      ],
+      "tag": {
+        "x": 212,
+        "y": 230,
+        "text": "4b",
+        "size": 11.0
+      }
+    },
+    {
+      "id": "5",
+      "colorKey": "hp",
+      "pts": [
+        [
+          284,
+          230
+        ],
+        [
+          344,
+          230
+        ],
+        [
+          344,
+          246.6
+        ]
+      ],
+      "tag": {
+        "x": 314,
+        "y": 230,
+        "text": "5",
+        "size": 11.5
+      }
+    },
+    {
+      "id": "6",
+      "colorKey": "mp",
+      "pts": [
+        [
+          360,
+          242.7
+        ],
+        [
+          360,
+          230
+        ],
+        [
+          414,
+          230
+        ]
+      ],
+      "tag": {
+        "x": 387,
+        "y": 230,
+        "text": "6",
+        "size": 11.5
+      }
+    },
+    {
+      "id": "7",
+      "colorKey": "mp",
+      "pts": [
+        [
+          462,
+          230
+        ],
+        [
+          520,
+          230
+        ],
+        [
+          520,
+          246.6
+        ]
+      ],
+      "tag": {
+        "x": 491,
+        "y": 230,
+        "text": "7",
+        "size": 11.5
+      }
+    },
+    {
+      "id": "8",
+      "colorKey": "lp",
+      "pts": [
+        [
+          536,
+          242.7
+        ],
+        [
+          536,
+          230
+        ],
+        [
+          586,
+          230
+        ]
+      ],
+      "tag": {
+        "x": 561,
+        "y": 230,
+        "text": "8",
+        "size": 11.5
+      }
+    },
+    {
+      "id": "9",
+      "colorKey": "lp",
+      "pts": [
+        [
+          610,
+          230
+        ],
+        [
+          624,
+          230
+        ],
+        [
+          624,
+          192
+        ],
+        [
+          462,
+          192
+        ]
+      ],
+      "midArrows": [
+        {
+          "x": 582,
+          "y": 192,
+          "dir": "L"
+        }
+      ],
+      "tag": {
+        "x": 534,
+        "y": 192,
+        "text": "9",
+        "size": 11.5
+      }
+    },
+    {
+      "id": "10a",
+      "colorKey": "lp",
+      "pts": [
+        [
+          288,
+          98.7
+        ],
+        [
+          288,
+          86
+        ],
+        [
+          348,
+          86
+        ],
+        [
+          348,
+          183
+        ]
+      ],
+      "midArrows": [
+        {
+          "x": 348,
+          "y": 136,
+          "dir": "D"
+        }
+      ],
+      "tag": {
+        "x": 320,
+        "y": 86,
+        "text": "10a",
+        "size": 10.5
+      }
+    },
+    {
+      "id": "10b",
+      "colorKey": "lp",
+      "pts": [
+        [
+          414,
+          192
+        ],
+        [
+          353,
+          192
+        ]
+      ],
+      "tag": {
+        "x": 384,
+        "y": 192,
+        "text": "10b",
+        "size": 10.0
+      }
+    },
+    {
+      "id": "11",
+      "colorKey": "lp",
+      "pts": [
+        [
+          335,
+          192
+        ],
+        [
+          284,
+          192
+        ]
+      ],
+      "tag": {
+        "x": 310,
+        "y": 192,
+        "text": "11",
+        "size": 11.0
+      }
+    },
+    {
+      "id": "12",
+      "colorKey": "lp",
+      "pts": [
+        [
+          236,
+          192
+        ],
+        [
+          102,
+          192
+        ]
+      ],
+      "midArrows": [
+        {
+          "x": 126,
+          "y": 192,
+          "dir": "L"
+        }
+      ],
+      "tag": {
+        "x": 152,
+        "y": 192,
+        "text": "12",
+        "size": 11.0
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "x": 339,
+      "y": 176,
+      "text": "MIX",
+      "color": "#111827",
+      "size": 11,
+      "anchor": "end"
+    }
+  ],
+  "topLegend": [
+    {
+      "colorKey": "hp",
+      "label": "High-P Hot Helium (pH)"
+    },
+    {
+      "colorKey": "mp",
+      "label": "Intermediate-P (pm)"
+    },
+    {
+      "colorKey": "lp",
+      "label": "Low-P Cold Return (pL)"
+    }
+  ]
+}

@@ -145,7 +145,23 @@ The renderer includes an automatic 4-quadrant balance audit that flags diagonal 
 
 ---
 
-### 5. Beyond Cryogenics: Distillation Column & Dynamic PID Control Loops
+### 5. Multi-Cycle Paper Comparison Panel: Stacked HYSYS Exports → Compact 2×2 Publication Grid
+
+> **Input**: Four 20 K cryogenic reverse-Brayton refrigeration cycles (Single-Expander A, Two-Stage Series B, Warm-Split C, and Three-Expander Hybrid D) exported directly from Aspen HYSYS and stacked vertically—with protruding energy-stream tails (`W_C`, `Q_AC`, `W_EC`, `Q_c`), tight label spacing around `AC / TEE / MIX / LOAD`, unused space beside Cycle A, and small shrunk text in Cycle D.
+>
+> **Example Prompt**
+> "Optimize the four-cycle reverse-Brayton flowsheets in Figure 3(a) using `pfd-skill` Style B (`d26`): grey wall-to-wall cold boxes, `(M)/(G)` motor/generator badges, red/amber/blue pressure coding (`p_H = 2.0 MPa`, intermediate `p_m`, low-pressure `p_L`), and a compact 2×2 grid with zero label collisions."
+
+| Before: Stacked Native HYSYS Exports (Tall 4-Row Layout) | After: Compact 2×2 `d26` Vector Panel (−41% Height, 0 Warnings) |
+| :---: | :---: |
+| ![Before: Stacked HYSYS Reverse-Brayton Cycles](docs/assets/showcase_rbr_before.png) | ![After: Compact 2x2 Reverse-Brayton Cycles](docs/assets/showcase_rbr_after.png) |
+
+- All four topologies share an identical `636 px` canvas width and uniform icon scale, with a shared top pressure/equipment legend bar; Cycles C & D fold warm compression (`C`, `AC`) into the upper band for balanced 4-quadrant density and clean white-gap underpasses (`0` crowding warnings).
+- Standalone Cycle D JSON: [`examples/rbr_hybrid_cycle_d26.json`](./examples/rbr_hybrid_cycle_d26.json)
+
+---
+
+### 6. Beyond Cryogenics: Distillation Column & Dynamic PID Control Loops
 
 > **Example Prompt**
 > "Draw a distillation column flowsheet with dynamic PID controls: column T-101, condenser E-101, reflux drum V-101, reflux pump P-101, recycle block RCY-1, reboiler E-102, and pressure (PIC-101), level (LIC-101), and temperature (TIC-101) control loops. Clearly separate solid process lines from dashed gray control signals."
@@ -200,6 +216,7 @@ node scripts/flowsheet_renderer.mjs --schema
 # 2. Render built-in examples to SVG + 2x HiDPI PNG
 node scripts/flowsheet_renderer.mjs --input examples/smr_lng_template.json --out ./out/smr_lng
 node scripts/flowsheet_renderer.mjs --input examples/n2_liquefier_d40.json --out ./out/n2_liquefier
+node scripts/flowsheet_renderer.mjs --input examples/rbr_hybrid_cycle_d26.json --out ./out/rbr_hybrid
 node scripts/flowsheet_renderer.mjs --input examples/distillation_pid_dynamic.json --out ./out/column_pid
 
 # 3. Export native editable PowerPoint (.pptx) and Visio (.vsdx)
@@ -298,6 +315,7 @@ PFD-skill/
 ├── examples/
 │   ├── smr_lng_template.json             # Example: SMR LNG (boxed tags + motor badges)
 │   ├── n2_liquefier_d40.json             # Example: Nitrogen liquefaction (unboxed + compartmented HX)
+│   ├── rbr_hybrid_cycle_d26.json         # Example: 20 K 3-expander hybrid reverse-Brayton (d26, 3-pressure)
 │   └── distillation_pid_dynamic.json     # Example: Distillation column + dynamic PID controls
 └── docs/
     └── assets/                           # Showcase visuals & symbol sheet

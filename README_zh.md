@@ -145,7 +145,23 @@
 
 ---
 
-### 示例 5｜兼容常规化工：精馏塔与动态 PID 控制回路
+### 示例 5｜论文多流程对比图重构：纵向堆叠 HYSYS 导出图 → 2×2 紧凑出版级矢量网格
+
+> **输入**：论文中 4 套 20 K 低温氦逆布雷顿制冷循环（单透平 A、两级串联 B、暖端分流 C、三透平串并联 D）的原生 Aspen HYSYS 纵向堆叠导出图——带有外伸能流箭（`W_C`、`Q_AC`、`W_EC`、`Q_c`），`AC / TEE / MIX / LOAD` 附近流股编号拥挤，流程 A 右侧空置、流程 D 整体缩得过小。
+>
+> **输入提示词示例**
+> “用 `pfd-skill` 的风格 B（`d26` 灰底穿墙冷箱 + `(M)/(G)` 电机/透平圆标 + 带框流股号）重绘这四套逆布雷顿流程对比图，按高压 `p_H = 2.0 MPa`（红）、级间中压 `p_m`（琥珀橙）、低压冷返流 `p_L`（蓝）三压级配色，改为 2×2 紧凑排版并消除所有标签撞线。”
+
+| 整理前：原生 HYSYS 纵向四排堆叠图 | 整理后：2×2 紧凑 `d26` 出版级对比网格（高度缩减 41%，0 告警） |
+| :---: | :---: |
+| ![整理前：逆布雷顿四流程 HYSYS 堆叠图](docs/assets/showcase_rbr_before.png) | ![整理后：逆布雷顿四流程 2x2 矢量网格](docs/assets/showcase_rbr_after.png) |
+
+- 四个流程锁定完全一致的 `636 px` 画布宽度与统一设备缩放比例，共用顶部压力/设备图例条；流程 C 与 D 将压缩机与后冷器（`C`、`AC`）折叠至上排实现四角均衡，跨线采用“蓝线实穿 + 红线白断口”，全程 **0 拥挤告警**；
+- 独立流程 D 示例配置：[`examples/rbr_hybrid_cycle_d26.json`](./examples/rbr_hybrid_cycle_d26.json)
+
+---
+
+### 示例 6｜兼容常规化工：精馏塔与动态 PID 控制回路
 
 > **输入提示词示例**
 > “画一张精馏塔动态控制流程图，包含精馏塔 T-101、塔顶冷凝器 E-101、回流罐 V-101、回流泵 P-101、循环逻辑块 RCY-1、塔底再沸器 E-102，以及塔压 PIC-101、液位 LIC-101、塔底温度 TIC-101 三套 PID 控制回路，区分主工艺实线和灰色虚线控制信号。”
@@ -200,6 +216,7 @@ node scripts/flowsheet_renderer.mjs --schema
 # 2. 运行内置示例，生成 SVG 和 2x 高清 PNG
 node scripts/flowsheet_renderer.mjs --input examples/smr_lng_template.json --out ./out/smr_lng
 node scripts/flowsheet_renderer.mjs --input examples/n2_liquefier_d40.json --out ./out/n2_liquefier
+node scripts/flowsheet_renderer.mjs --input examples/rbr_hybrid_cycle_d26.json --out ./out/rbr_hybrid
 node scripts/flowsheet_renderer.mjs --input examples/distillation_pid_dynamic.json --out ./out/column_pid
 
 # 3. 导出为可编辑的 PowerPoint (.pptx) 和 Visio (.vsdx)
@@ -298,6 +315,7 @@ PFD-skill/
 ├── examples/
 │   ├── smr_lng_template.json             # 示例：SMR 天然气液化（带框流股号 + 电机图标）
 │   ├── n2_liquefier_d40.json             # 示例：氮气液化循环（无框流股号 + 分格冷箱）
+│   ├── rbr_hybrid_cycle_d26.json         # 示例：20 K 三透平串并联逆布雷顿循环（d26 三压级配色）
 │   └── distillation_pid_dynamic.json     # 示例：精馏塔 + 动态 PID 控制回路
 └── docs/
     └── assets/                           # README 效果展示图与内置图标一览
